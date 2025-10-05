@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: record-svc-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: record-svc
+  template:
+    metadata:
+      labels:
+        app: record-svc
+    spec:
+      containers:
+        - name: record-svc
+          image: harbor.hospihub.info/udpt/record-svc:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 7001
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "dev"
+          resources:
+            requests:
+              memory: "2Gi"
+              cpu: "500m"
+            limits:
+              memory: "2Gi"
+              cpu: "500m"

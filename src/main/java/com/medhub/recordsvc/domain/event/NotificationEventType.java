@@ -1,0 +1,13 @@
+package com.medhub.recordsvc.domain.event;
+
+public enum NotificationEventType {
+  APPOINTMENT_BOOKED,
+  WELCOME_EMAIL,
+  CHECKUP_COMPLETE,
+  CHECKUP_RESULT,
+  PRESCRIPTION_DETAILS,
+  PRESCRIPTION_STATUS,
+  CURRENT_QUEUE_NUMBER,
+  NEXT_QUEUE_NUMBER,
+  PATIENT_TURN
+}

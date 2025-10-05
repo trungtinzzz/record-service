@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: record-svc
+  profiles:
+    active: "${SPRING_PROFILES_ACTIVE:local}"
+
+  datasource:
+    url: "jdbc:mysql://${SERVICE_DB_HOST}:${SERVICE_DB_PORT}/record_db"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
+    hikari:
+      connectionTimeout: 30000
+      maxLifetime: 240000
+      maximumPoolSize: 20
+      minimumIdle: 5
+      idleTimeout: 230000
+  jpa:
+    database: mysql
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+  cloud:
+    stream:
+      bindings:
+        patient-profile-event-producer-out:
+          destination: patient-profile-event
+          content-type: application/json
+        notification-producer-out:
+          destination: notification-event
+          content-type: application/json

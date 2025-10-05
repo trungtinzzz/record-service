@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: record-svc-service
+spec:
+  selector:
+    app: record-svc
+  ports:
+    - protocol: TCP
+      port: 7001
+      targetPort: 7001
+  type: ClusterIP
